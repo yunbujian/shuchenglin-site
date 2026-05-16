@@ -66,7 +66,7 @@ export default function Scene02() {
         <div
           ref={textRef}
           className="serif text-center leading-[1.6] select-none"
-          style={{ fontSize: "min(48px, 4vw)" }}
+          style={{ fontSize: "clamp(26px, 6vw, 48px)" }}
         >
           {LINES.map((line, li) => (
             <div key={li}>
@@ -93,7 +93,7 @@ export default function Scene02() {
           ))}
         </div>
         <div
-          className="pointer-events-none absolute bottom-[12vh] left-1/2 -translate-x-1/2 mono-tag text-ink/35"
+          className="mouse-hint pointer-events-none absolute bottom-[12vh] left-1/2 -translate-x-1/2 mono-tag text-ink/35"
           style={{ fontSize: "10px", letterSpacing: "0.32em" }}
         >
           移动鼠标 · 让文字感受重量

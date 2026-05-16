@@ -103,7 +103,7 @@ export default function Scene08() {
           <div className="flex items-end gap-6 border-y border-ink/18 py-5">
             <div
               className="serif leading-none"
-              style={{ fontSize: "min(92px, 7.6vw)" }}
+              style={{ fontSize: "clamp(40px, 10vw, 92px)" }}
             >
               成功的<span className="text-red">经验</span>
             </div>
@@ -129,12 +129,12 @@ export default function Scene08() {
               return (
                 <div
                   key={ins.n}
-                  className={`insight max-w-[44vw] ${align}`}
+                  className={`insight max-w-[85vw] md:max-w-[44vw] ${align}`}
                 >
                   <div className="mono-tag text-red mb-3">{ins.n}</div>
                   <div
                     className="serif text-ink whitespace-pre-line leading-[1.5]"
-                    style={{ fontSize: "min(32px, 2.6vw)" }}
+                    style={{ fontSize: "clamp(18px, 5vw, 32px)" }}
                   >
                     {ins.body}
                   </div>

@@ -324,6 +324,31 @@ export default function Scene09() {
     };
   };
 
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const touch = e.touches[0];
+    mouseRef.current = {
+      x: touch.clientX - rect.left,
+      y: touch.clientY - rect.top,
+      active: true,
+    };
+  };
+
+  const handleTouchEnd = () => {
+    mouseRef.current = { ...mouseRef.current, active: false };
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const touch = e.touches[0];
+    shockRef.current = {
+      x: touch.clientX - rect.left,
+      y: touch.clientY - rect.top,
+      t: 0,
+      active: true,
+    };
+  };
+
   return (
     <SceneShell id="scene-09" heightVh={300} triggerRef={trigger} bgClass="bg-ink">
       <div className="relative h-full w-full overflow-hidden text-paper" data-cursor-theme="dark">
@@ -338,6 +363,9 @@ export default function Scene09() {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           onClick={handleClick}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchStart={handleTouchStart}
         />
 
         <div className="pointer-events-none absolute left-[7vw] right-[7vw] top-[14vh] z-10">
@@ -348,7 +376,7 @@ export default function Scene09() {
           <div
             ref={line2}
             className="serif leading-[0.98]"
-            style={{ fontSize: "min(112px, 8.8vw)" }}
+            style={{ fontSize: "clamp(48px, 12vw, 112px)" }}
           >
             故事还未结束。
             <br />
@@ -360,12 +388,12 @@ export default function Scene09() {
 
         <div
           ref={closing}
-          className="pointer-events-none absolute left-[7vw] bottom-[16vh] z-10 max-w-[42vw]"
+          className="pointer-events-none absolute left-[7vw] bottom-[16vh] z-10 max-w-[80vw] md:max-w-[42vw]"
         >
           <div className="mono-tag text-paper/55 mb-4" style={{ letterSpacing: "0.32em" }}>
             final note
           </div>
-          <div className="serif text-paper leading-[1.55]" style={{ fontSize: "min(28px, 2.4vw)" }}>
+          <div className="serif text-paper leading-[1.55]" style={{ fontSize: "clamp(17px, 4.5vw, 28px)" }}>
             心可以碎，手不能停。
             <br />
             <span className="text-red">AI时代是给年轻人的机会。</span>
@@ -388,7 +416,8 @@ export default function Scene09() {
           className="pointer-events-none absolute bottom-[5vh] left-1/2 -translate-x-1/2 z-10 mono-tag text-paper/55"
           style={{ fontSize: "10px", letterSpacing: "0.36em" }}
         >
-          拖动 · 让万木相连 ── 点击 · 涟漪迸发
+          <span className="mouse-hint">拖动 · 让万木相连 ── 点击 · 涟漪迸发</span>
+          <span className="touch-hint">触摸 · 让万木相连 ── 点击 · 涟漪迸发</span>
         </div>
 
         <style>{`

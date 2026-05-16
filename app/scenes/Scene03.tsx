@@ -134,7 +134,7 @@ export default function Scene03() {
         <div
           ref={typewriter}
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 serif text-ink whitespace-nowrap"
-          style={{ fontSize: "min(48px, 4vw)" }}
+          style={{ fontSize: "clamp(26px, 6vw, 48px)" }}
         >
           在这之前，我甚至完全没接触过编程。
         </div>
@@ -153,21 +153,21 @@ export default function Scene03() {
           <div
             ref={num1}
             className="serif text-ink leading-none"
-            style={{ fontSize: "min(160px, 14vw)" }}
+            style={{ fontSize: "clamp(58px, 14vw, 160px)" }}
           >
             10 <span className="text-3xl align-middle">小时</span>
           </div>
           <div
             ref={num2}
             className="serif text-ink leading-none"
-            style={{ fontSize: "min(160px, 14vw)" }}
+            style={{ fontSize: "clamp(58px, 14vw, 160px)" }}
           >
             ×7 <span className="text-3xl align-middle">天</span>
           </div>
           <div
             ref={num3}
             className="serif text-red leading-none"
-            style={{ fontSize: "min(200px, 16vw)" }}
+            style={{ fontSize: "clamp(70px, 18vw, 200px)" }}
           >
             =70 <span className="text-3xl align-middle">小时</span>
           </div>
@@ -234,7 +234,7 @@ export default function Scene03() {
         >
           <div
             className="serif text-ink leading-[1.12]"
-            style={{ fontSize: "min(88px, 7.2vw)" }}
+            style={{ fontSize: "clamp(40px, 9vw, 88px)" }}
           >
             自然语言，
             <br />
@@ -254,7 +254,7 @@ export default function Scene03() {
         {/* quiet annotation for the app display */}
         <div
           ref={workCard}
-          className="absolute right-[7vw] top-[18vh] w-[24vw] border-l border-ink/20 pl-5 text-ink/75"
+          className="absolute right-[7vw] top-[18vh] w-[24vw] border-l border-ink/20 pl-5 text-ink/75 max-md:hidden"
         >
           <div className="mono-tag text-red mb-3">Work · 002</div>
           <div className="serif text-ink text-4xl leading-none mb-4">林深有径</div>

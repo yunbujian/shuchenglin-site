@@ -210,7 +210,7 @@ export default function Scene05() {
         </div>
         <div
           ref={subId}
-          className="absolute left-[6vw] right-[6vw] bottom-[6vh] z-10 grid grid-cols-[1.2fr_1fr_1fr_1fr] items-end gap-6 border-t border-ink/20 pt-4"
+          className="absolute left-[6vw] right-[6vw] bottom-[6vh] z-10 grid grid-cols-2 md:grid-cols-[1.2fr_1fr_1fr_1fr] items-end gap-4 md:gap-6 border-t border-ink/20 pt-4"
         >
           <div>
             <div className="mono-tag text-red mb-2">Frenzy Index</div>
@@ -235,13 +235,13 @@ export default function Scene05() {
         {/* post card */}
         <div
           ref={postCard}
-          className="absolute left-[6vw] right-[6vw] top-[14vh] bottom-[17vh] grid grid-cols-[0.95fr_1.05fr] gap-[5vw] border-y border-ink/20 py-8"
+          className="absolute left-[6vw] right-[6vw] top-[14vh] bottom-[17vh] grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr] gap-[5vw] border-y border-ink/20 py-8"
         >
           <div ref={postCopy} className="flex flex-col justify-center">
             <div className="mono-tag text-red mb-6">即刻 · post / the gate opens</div>
             <div
               className="serif text-ink leading-[0.98]"
-              style={{ fontSize: "min(86px, 6.8vw)" }}
+              style={{ fontSize: "clamp(38px, 9vw, 86px)" }}
             >
               那一天，
               <br />
@@ -256,7 +256,7 @@ export default function Scene05() {
           </div>
           <div
             ref={chatPanel}
-            className="relative min-h-0 bg-ink p-5 shadow-[0_24px_80px_rgba(26,26,26,0.16)]"
+            className="relative min-h-0 bg-ink p-5 shadow-[0_24px_80px_rgba(26,26,26,0.16)] max-md:hidden"
             data-cursor-theme="dark"
           >
             <div className="absolute left-5 top-5 z-10 mono-tag text-paper/55">evidence / chat</div>
@@ -286,7 +286,7 @@ export default function Scene05() {
           <div className="mono-tag text-red mb-6">the gate opens</div>
           <div
             className="serif text-ink leading-[0.96]"
-            style={{ fontSize: "min(104px, 8vw)" }}
+            style={{ fontSize: "clamp(44px, 10.5vw, 104px)" }}
           >
             意外打开了
             <br />
@@ -297,7 +297,7 @@ export default function Scene05() {
         {/* 5 big posters cycle */}
         <div
           ref={posterBigWrap}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[46vw] h-[70vh] bg-ink shadow-[0_0_0_1px_rgba(245,241,234,0.16)]"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] md:w-[46vw] h-[70vh] bg-ink shadow-[0_0_0_1px_rgba(245,241,234,0.16)]"
           data-cursor-theme="dark"
         >
           {BIG_POSTERS.map((src, i) => (
@@ -326,7 +326,7 @@ export default function Scene05() {
         <div
           ref={praised}
           className="absolute left-1/2 top-1/2 z-20 w-[84vw] -translate-x-1/2 -translate-y-1/2 serif text-red text-center leading-[0.95]"
-          style={{ fontSize: "min(104px, 8.2vw)" }}
+          style={{ fontSize: "clamp(44px, 11vw, 104px)" }}
         >
           门开之后，
           <br />
@@ -341,7 +341,7 @@ export default function Scene05() {
               className="burst-item absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-10"
             >
               <div
-                className="w-[36vw] h-[66vh] overflow-hidden bg-ink shadow-[0_0_0_1px_rgba(245,241,234,0.18)]"
+                className="w-[75vw] md:w-[36vw] h-[66vh] overflow-hidden bg-ink shadow-[0_0_0_1px_rgba(245,241,234,0.18)]"
                 data-cursor-theme="dark"
               >
                 <ImageSlot
@@ -351,7 +351,7 @@ export default function Scene05() {
                   dark
                 />
               </div>
-              <div className="max-w-[32vw]">
+              <div className="max-w-[32vw] max-md:hidden">
                 <div className="mono-tag text-red mb-4">
                   Frame {String(i + 1).padStart(2, "0")}
                 </div>
@@ -380,21 +380,21 @@ export default function Scene05() {
           <div
             ref={soul1}
             className="serif text-ink mb-6 text-center"
-            style={{ fontSize: "min(56px, 4.6vw)" }}
+            style={{ fontSize: "clamp(28px, 7vw, 56px)" }}
           >
             这像是一场狂欢。
           </div>
           <div
             ref={soul2}
             className="serif text-ink mb-6 text-center"
-            style={{ fontSize: "min(56px, 4.6vw)" }}
+            style={{ fontSize: "clamp(28px, 7vw, 56px)" }}
           >
             一场大家爆发想象力的狂欢。
           </div>
           <div
             ref={soul3}
             className="serif text-ink mb-10 text-center"
-            style={{ fontSize: "min(56px, 4.6vw)" }}
+            style={{ fontSize: "clamp(28px, 7vw, 56px)" }}
           >
             一场 AI 技术革命般的狂欢。
           </div>
@@ -405,7 +405,7 @@ export default function Scene05() {
           <div
             ref={soul4}
             className="serif text-red text-center"
-            style={{ fontSize: "min(56px, 4.6vw)" }}
+            style={{ fontSize: "clamp(28px, 7vw, 56px)" }}
           >
             或者更准确地说——
             <br />
@@ -420,10 +420,10 @@ export default function Scene05() {
         >
           <div className="mono-tag text-red mb-8">The real explosion</div>
           <div className="relative flex h-full flex-col justify-center">
-            <div ref={finaleLead} className="max-w-[70vw]">
+            <div ref={finaleLead} className="max-w-[90vw] md:max-w-[70vw]">
               <div
                 className="serif text-ink/80 leading-[1.22]"
-                style={{ fontSize: "min(42px, 3.5vw)" }}
+                style={{ fontSize: "clamp(22px, 5.5vw, 42px)" }}
               >
                 大家终于意识到——
                 <br />
@@ -433,15 +433,15 @@ export default function Scene05() {
             <div
               ref={finaleCreativity}
               className="serif text-red leading-none my-2"
-              style={{ fontSize: "min(132px, 10.5vw)" }}
+              style={{ fontSize: "clamp(56px, 13.5vw, 132px)" }}
             >
               创造力
             </div>
-            <div className="relative mt-7 max-w-[78vw]">
+            <div className="relative mt-7 max-w-[92vw] md:max-w-[78vw]">
               <div
                 ref={finaleBlindfold}
                 className="serif text-ink leading-[1.18]"
-                style={{ fontSize: "min(42px, 3.5vw)" }}
+                style={{ fontSize: "clamp(22px, 5.5vw, 42px)" }}
               >
                 终于取下了眼罩，
                 <br />
@@ -455,7 +455,7 @@ export default function Scene05() {
               <div
                 ref={finaleImagination}
                 className="serif text-red leading-none mt-3"
-                style={{ fontSize: "min(116px, 9.4vw)" }}
+                style={{ fontSize: "clamp(52px, 12vw, 116px)" }}
               >
                 想象力
               </div>

@@ -221,6 +221,33 @@ body {
   font-weight: 600;
 }
 
+/* Mouse-only hints: hide on touch devices */
+.mouse-hint {
+  display: none;
+}
+@media (pointer: fine) {
+  .mouse-hint {
+    display: block;
+  }
+}
+
+/* Touch-only hints: hide on mouse devices */
+.touch-hint {
+  display: block;
+}
+@media (pointer: fine) {
+  .touch-hint {
+    display: none;
+  }
+}
+
+/* Safe-area insets for notched phones */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reduce-motion-fallback * {
     animation: none !important;

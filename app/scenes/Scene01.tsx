@@ -63,7 +63,7 @@ export default function Scene01() {
         {/* paragraphs */}
         <div
           ref={textWrap}
-          className="absolute left-[10vw] top-1/2 -translate-y-1/2 max-w-[60vw] space-y-8"
+          className="absolute left-[5vw] top-1/2 -translate-y-1/2 max-w-[90vw] space-y-8 md:left-[10vw] md:max-w-[60vw]"
         >
           <div ref={p1} className="serif text-ink text-2xl leading-relaxed">
             我的 AI 之路，从一张观点海报开始。
@@ -76,7 +76,7 @@ export default function Scene01() {
           <div
             ref={p3}
             className="serif text-ink relative pl-6 leading-[1.5]"
-            style={{ fontSize: "min(40px, 3.2vw)" }}
+            style={{ fontSize: "clamp(22px, 4.5vw, 40px)" }}
           >
             <span className="absolute left-0 top-1 bottom-1 w-1 bg-red" />
             「几张图没有那么重要，
@@ -95,7 +95,7 @@ export default function Scene01() {
         {/* posters — shown immediately after the first line, then exit before the quote */}
         <div
           ref={posterRef}
-          className="absolute left-1/2 top-[12vh] bottom-[12vh] w-[76vw] -translate-x-1/2 grid grid-cols-3 gap-4"
+          className="absolute left-1/2 top-[12vh] bottom-[12vh] w-[92vw] md:w-[76vw] -translate-x-1/2 grid grid-cols-3 gap-2 md:gap-4"
           style={{ willChange: "transform" }}
         >
           {[
@@ -119,7 +119,7 @@ export default function Scene01() {
         {/* meta — right 40% */}
         <div
           ref={metaRef}
-          className="absolute right-[6vw] bottom-[8vh] max-w-[32vw] mono-tag text-ink space-y-3 text-right"
+          className="absolute right-[6vw] bottom-[8vh] max-w-[32vw] mono-tag text-ink space-y-3 text-right max-md:hidden"
         >
           <div>Work · 001</div>
           <div>Tools · GPT Image</div>

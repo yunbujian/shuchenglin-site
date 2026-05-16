@@ -115,8 +115,8 @@ export default function Film() {
       </div>
 
       {/* chapter indicator */}
-      <div className="fixed top-6 right-8 z-40 mono-tag text-ink/75 pointer-events-none">
-        <div className="flex gap-3">
+      <div className="fixed top-3 right-4 md:top-6 md:right-8 z-40 mono-tag text-ink/75 pointer-events-none">
+        <div className="flex gap-2 md:gap-3">
           {CHAPTERS.map((c, i) => (
             <span
               key={c}
@@ -198,7 +198,7 @@ function AutoPlayButton() {
     <button
       type="button"
       onClick={() => setPlaying((value) => !value)}
-      className="fixed bottom-6 left-8 z-50 border border-white px-4 py-3"
+      className="fixed bottom-4 left-4 md:bottom-6 md:left-8 z-50 border border-white px-3 py-2 md:px-4 md:py-3"
       aria-pressed={playing}
       style={{ mixBlendMode: "difference" }}
     >

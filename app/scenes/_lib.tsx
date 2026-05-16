@@ -40,15 +40,15 @@ export function ChapterId({
   return (
     <div
       className={
-        "absolute left-[6vw] top-[6vh] flex items-center gap-4 pointer-events-none " +
+        "absolute left-[6vw] top-[6vh] flex items-center gap-3 md:gap-4 pointer-events-none " +
         className
       }
     >
-      <span className="serif text-red text-2xl leading-none">{numeral}</span>
-      <span className="w-12 h-px bg-ink/40" />
-      <span className="flex items-baseline gap-2">
-        <span className="serif text-ink text-xl tracking-wide">{zh}</span>
-        <span className="mono-tag text-ink/70">{en}</span>
+      <span className="serif text-red text-lg md:text-2xl leading-none">{numeral}</span>
+      <span className="w-8 md:w-12 h-px bg-ink/40" />
+      <span className="flex items-baseline gap-1 md:gap-2">
+        <span className="serif text-ink text-base md:text-xl tracking-wide">{zh}</span>
+        <span className="mono-tag text-ink/70 hidden sm:inline">{en}</span>
       </span>
     </div>
   );

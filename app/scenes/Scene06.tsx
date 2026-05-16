@@ -127,20 +127,20 @@ export default function Scene06() {
         </div>
 
         {/* slow reflections */}
-        <div className="absolute left-[10vw] top-[14vh] right-[10vw] space-y-8 max-w-[66vw]">
-          <div ref={r1} className="serif text-ink" style={{ fontSize: "min(40px, 3.2vw)" }}>
+        <div className="absolute left-[6vw] top-[14vh] right-[6vw] space-y-8 max-w-[90vw] md:left-[10vw] md:right-[10vw] md:max-w-[66vw]">
+          <div ref={r1} className="serif text-ink" style={{ fontSize: "clamp(20px, 5.5vw, 40px)" }}>
             这二十多天很慢。
           </div>
-          <div ref={r2} className="serif text-ink/85" style={{ fontSize: "min(40px, 3.2vw)" }}>
+          <div ref={r2} className="serif text-ink/85" style={{ fontSize: "clamp(20px, 5.5vw, 40px)" }}>
             慢的是探索，是实践，是来回试错。
           </div>
-          <div ref={r3} className="serif text-ink" style={{ fontSize: "min(40px, 3.2vw)" }}>
+          <div ref={r3} className="serif text-ink" style={{ fontSize: "clamp(20px, 5.5vw, 40px)" }}>
             但相反是，成长的斜率飞快
           </div>
-          <div ref={r4} className="serif text-ink/85" style={{ fontSize: "min(40px, 3.2vw)" }}>
+          <div ref={r4} className="serif text-ink/85" style={{ fontSize: "clamp(20px, 5.5vw, 40px)" }}>
             群里的大家，短短三天
           </div>
-          <div ref={r5} className="serif text-red" style={{ fontSize: "min(54px, 4.2vw)" }}>
+          <div ref={r5} className="serif text-red" style={{ fontSize: "clamp(26px, 7vw, 54px)" }}>
             天翻地覆的变化。
           </div>
           <div ref={r6} className="mono-tag text-ink/45 pt-4">
@@ -152,9 +152,9 @@ export default function Scene06() {
         <div
           ref={butLine}
           className="absolute left-[9vw] top-1/2 max-w-[80vw] -translate-y-1/2 serif text-ink leading-[1.18]"
-          style={{ fontSize: "min(52px, 4.2vw)" }}
+          style={{ fontSize: "clamp(24px, 6.5vw, 52px)" }}
         >
-          <div className="mb-8 text-ink/68 leading-[1.35]" style={{ fontSize: "min(34px, 2.8vw)" }}>
+          <div className="mb-8 text-ink/68 leading-[1.35]" style={{ fontSize: "clamp(18px, 5vw, 34px)" }}>
             过程并非一帆风顺
             <br />
             一次次对比中，我的东西也按在地上摩擦
@@ -174,12 +174,12 @@ export default function Scene06() {
 
         <div
           ref={successPage}
-          className="absolute inset-x-[8vw] top-0 bottom-0 grid grid-cols-[1fr_auto] items-center gap-[6vw]"
+          className="absolute inset-x-[5vw] top-0 bottom-0 grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-[4vw] md:gap-[6vw]"
         >
           <div
             ref={successCopy}
-            className="serif text-ink/78 leading-[1.28] max-w-[52vw]"
-            style={{ fontSize: "min(44px, 3.6vw)" }}
+            className="serif text-ink/78 leading-[1.28] max-w-[90vw] md:max-w-[52vw]"
+            style={{ fontSize: "clamp(22px, 6vw, 44px)" }}
           >
             <div className="success-line">从完全不懂编程，</div>
             <div className="success-line">到一张张精美的图，</div>
@@ -189,7 +189,7 @@ export default function Scene06() {
           </div>
           <div
             className="serif text-ink leading-none whitespace-nowrap text-right"
-            style={{ fontSize: "min(124px, 9.6vw)" }}
+            style={{ fontSize: "clamp(52px, 14vw, 124px)" }}
           >
             <span ref={successPrefix} className="inline-block">全是</span>
             <span ref={successWord} className="inline-block text-red ml-4">
@@ -201,7 +201,7 @@ export default function Scene06() {
         {/* climax */}
         <div
           className="absolute left-[8vw] top-1/2 -translate-y-1/2 max-w-[86vw] serif leading-[1.05] text-left"
-          style={{ fontSize: "min(136px, 10.8vw)" }}
+          style={{ fontSize: "clamp(48px, 14vw, 136px)" }}
         >
           <div>
             {climaxLine1.split("").map((ch, i) => (
@@ -247,13 +247,13 @@ export default function Scene06() {
         {/* epilogue */}
         <div
           ref={epilogue}
-          className="absolute left-[8vw] right-[8vw] top-[18vh] bottom-[9vh] grid grid-cols-[0.8fr_1.45fr] items-center gap-[7vw] text-ink"
+          className="absolute left-[6vw] right-[6vw] top-[14vh] bottom-[6vh] grid grid-cols-1 md:grid-cols-[0.8fr_1.45fr] items-center gap-8 md:gap-[7vw] text-ink"
         >
           <div className="ep border-l border-red pl-6">
             <div className="mono-tag text-red mb-5">The Quiet After</div>
             <div
               className="serif text-ink leading-[0.98]"
-              style={{ fontSize: "min(70px, 5.5vw)" }}
+              style={{ fontSize: "clamp(36px, 9vw, 70px)" }}
             >
               我也
               <br />
@@ -262,7 +262,7 @@ export default function Scene06() {
           </div>
           <div
             className="serif text-ink/82 leading-[1.55] space-y-7"
-            style={{ fontSize: "min(34px, 2.8vw)" }}
+            style={{ fontSize: "clamp(18px, 5vw, 34px)" }}
           >
             <div className="ep">
               马上毕业，即将进入职场。
@@ -272,7 +272,7 @@ export default function Scene06() {
               <br />
               就先被磨平了棱角。
             </div>
-            <div className="ep text-red leading-[1.32]" style={{ fontSize: "min(44px, 3.5vw)" }}>
+            <div className="ep text-red leading-[1.32]" style={{ fontSize: "clamp(22px, 6vw, 44px)" }}>
               AI时代是给年轻人的机会。
             </div>
             <div className="ep">

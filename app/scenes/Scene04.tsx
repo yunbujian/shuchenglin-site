@@ -114,7 +114,7 @@ export default function Scene04() {
         >
           <div
             className="serif text-ink leading-[1.12]"
-            style={{ fontSize: "min(72px, 6vw)" }}
+            style={{ fontSize: "clamp(32px, 8vw, 72px)" }}
           >
             前进之路很快遇到挫折。
             <br />
@@ -125,11 +125,11 @@ export default function Scene04() {
         {/* Wall 1 */}
         <div
           ref={wall1}
-          className="absolute left-[6vw] top-[14vh] w-[36vw] h-[64vh] bg-ink text-paper p-10 flex flex-col"
+          className="absolute left-[4vw] top-[14vh] w-[42vw] h-[54vh] bg-ink text-paper p-5 flex flex-col md:left-[6vw] md:w-[36vw] md:h-[64vh] md:p-10"
           style={{ willChange: "transform" }}
         >
           <div className="mono-tag opacity-80 mb-6">第一堵</div>
-          <div className="serif leading-tight" style={{ fontSize: "min(56px, 4.4vw)" }}>
+          <div className="serif leading-tight" style={{ fontSize: "clamp(26px, 6vw, 56px)" }}>
             小程序的更新
             <br />
             无法上传。
@@ -137,7 +137,7 @@ export default function Scene04() {
         </div>
         <div
           ref={wall1Sub}
-          className="absolute left-[9vw] top-[50vh] w-[30vw] border border-paper/25 bg-paper-white px-6 py-5 text-ink shadow-sm"
+          className="absolute left-[9vw] top-[50vh] w-[30vw] border border-paper/25 bg-paper-white px-6 py-5 text-ink shadow-sm max-md:hidden"
         >
           <div className="mono-tag text-red mb-3">为什么被挡住</div>
           <div className="serif text-2xl leading-snug">
@@ -153,11 +153,11 @@ export default function Scene04() {
         {/* Wall 2 */}
         <div
           ref={wall2}
-          className="absolute right-[6vw] top-[30vh] w-[36vw] h-[56vh] bg-ink text-paper p-10 flex flex-col"
+          className="absolute right-[4vw] top-[30vh] w-[42vw] h-[46vh] bg-ink text-paper p-5 flex flex-col md:right-[6vw] md:w-[36vw] md:h-[56vh] md:p-10"
           style={{ willChange: "transform" }}
         >
           <div className="mono-tag opacity-80 mb-6">第二堵</div>
-          <div className="serif leading-tight" style={{ fontSize: "min(56px, 4.4vw)" }}>
+          <div className="serif leading-tight" style={{ fontSize: "clamp(26px, 6vw, 56px)" }}>
             毕业论文的答辩
             <br />
             在逼近。
@@ -165,7 +165,7 @@ export default function Scene04() {
         </div>
         <div
           ref={wall2Sub}
-          className="absolute right-[9vw] top-[58vh] w-[30vw] border border-paper/25 bg-paper-white px-6 py-5 text-ink shadow-sm"
+          className="absolute right-[9vw] top-[58vh] w-[30vw] border border-paper/25 bg-paper-white px-6 py-5 text-ink shadow-sm max-md:hidden"
         >
           <div className="mono-tag text-red mb-3">第二个压力</div>
           <div className="serif text-2xl leading-snug">
@@ -185,13 +185,13 @@ export default function Scene04() {
         >
           <div
             className="serif text-ink leading-tight"
-            style={{ fontSize: "min(58px, 5vw)" }}
+            style={{ fontSize: "clamp(28px, 7vw, 58px)" }}
           >
             AI 时代的试错成本无限低
           </div>
           <div
             className="serif text-ink leading-tight mt-6"
-            style={{ fontSize: "min(92px, 7.4vw)" }}
+            style={{ fontSize: "clamp(40px, 10vw, 92px)" }}
           >
             于是我转向「
             <span className="inline-block border border-red px-4 text-red">
@@ -216,7 +216,7 @@ export default function Scene04() {
         {/* Two works */}
         <div
           ref={workL}
-          className="absolute left-[5vw] top-[16vh] w-[40vw] h-[68vh] border border-ink/15 p-8 flex flex-col"
+          className="absolute left-[3vw] right-[3vw] top-[8vh] h-[42vh] border border-ink/15 p-4 flex flex-col md:left-[5vw] md:right-auto md:top-[16vh] md:w-[40vw] md:h-[68vh] md:p-8"
         >
           <div className="flex items-center justify-between gap-6 mb-5">
             <div>
@@ -241,7 +241,7 @@ export default function Scene04() {
         </div>
         <div
           ref={workR}
-          className="absolute right-[5vw] top-[16vh] w-[40vw] h-[68vh] border border-ink/15 p-8 flex flex-col group"
+          className="absolute left-[3vw] right-[3vw] top-[53vh] h-[42vh] border border-ink/15 p-4 flex flex-col group md:left-auto md:right-[5vw] md:top-[16vh] md:w-[40vw] md:h-[68vh] md:p-8"
         >
           <div className="flex items-center justify-between gap-6 mb-5">
             <div>
@@ -283,12 +283,12 @@ export default function Scene04() {
         <div
           ref={quote}
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 serif text-ink text-center max-w-[60vw] leading-[1.4]"
-          style={{ fontSize: "min(40px, 3.6vw)" }}
+          style={{ fontSize: "clamp(22px, 5.5vw, 40px)" }}
         >
           卡住的那一刻，
           <br />
           我反而第一次真正理解了「产品」和「需求」。
-          <div className="mt-8 text-ink/70" style={{ fontSize: "min(28px, 2.4vw)" }}>
+          <div className="mt-8 text-ink/70" style={{ fontSize: "clamp(17px, 4.5vw, 28px)" }}>
             闭门造车和直面市场
             <br />
             是两件完全不同的事

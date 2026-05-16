@@ -52,7 +52,7 @@ export default function Scene07() {
         >
           <div
             className="serif text-ink leading-[1.3]"
-            style={{ fontSize: "min(64px, 5vw)" }}
+            style={{ fontSize: "clamp(32px, 7.5vw, 64px)" }}
           >
             在做大东西之前，
             <br />
@@ -72,7 +72,7 @@ export default function Scene07() {
         >
           <div
             className="serif text-ink leading-[1.25]"
-            style={{ fontSize: "min(96px, 8vw)" }}
+            style={{ fontSize: "clamp(44px, 10vw, 96px)" }}
           >
             在 AI 时代，
             <br />
@@ -83,7 +83,9 @@ export default function Scene07() {
         </div>
 
         {/* tool cards */}
-        <div className="absolute inset-0 flex items-center justify-center gap-10 px-[5vw]">
+        <div className="absolute inset-0 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-10 px-[5vw] overflow-y-auto md:overflow-visible"
+          style={{ paddingTop: "8vh", paddingBottom: "8vh" }}
+        >
           <ToolCard
             refEl={cardL}
             no="01"
@@ -137,7 +139,7 @@ export default function Scene07() {
         >
           <div
             className="serif text-ink leading-[1.4]"
-            style={{ fontSize: "min(36px, 3vw)" }}
+            style={{ fontSize: "clamp(20px, 5vw, 36px)" }}
           >
             两个小工具之后，
             <br />
@@ -167,7 +169,7 @@ function ToolCard({
   return (
     <div
       ref={refEl}
-      className="w-[36vw] max-w-2xl flex gap-8 items-stretch"
+      className="w-[88vw] md:w-[36vw] max-w-2xl flex gap-6 md:gap-8 items-stretch"
     >
       {/* left: image */}
       <TiltCard
@@ -184,14 +186,14 @@ function ToolCard({
       <div className="flex-1 flex flex-col">
         <div
           className="serif text-red leading-none mb-4"
-          style={{ fontSize: "min(96px, 7vw)" }}
+          style={{ fontSize: "clamp(44px, 9vw, 96px)" }}
         >
           {no}
         </div>
         <div className="h-px bg-ink/30 mb-5" />
         <div
           className="serif text-ink leading-tight mb-3"
-          style={{ fontSize: "min(36px, 3vw)" }}
+          style={{ fontSize: "clamp(20px, 5vw, 36px)" }}
         >
           {title}
         </div>

@@ -172,7 +172,7 @@ export default function Scene00() {
         >
           <div
             className="serif leading-none text-paper"
-            style={{ fontSize: "min(130px, 11vw)" }}
+            style={{ fontSize: "clamp(60px, 14vw, 130px)" }}
           >
             2026
           </div>
@@ -192,7 +192,7 @@ export default function Scene00() {
         <div
           ref={titleRef}
           className="absolute z-20 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 serif text-paper text-center leading-[1.08]"
-          style={{ fontSize: "min(112px, 9.5vw)" }}
+          style={{ fontSize: "clamp(50px, 12vw, 112px)" }}
         >
           一条 AI
           <br />
