@@ -74,25 +74,26 @@ export default function Scene03() {
       );
 
       // 56-80%: three iterations. Labels travel with each phone.
+      // Keep x:0 so iOS Safari doesn't evict off-screen GPU textures.
       [screen1, screen2, screen3].forEach((r) =>
-        gsap.set(r.current, { opacity: 0, x: 240, scale: 0.7 }),
+        gsap.set(r.current, { opacity: 0, x: 0, scale: 0.9 }),
       );
       gsap.set(screenLabel.current, { opacity: 0, y: 12 });
       gsap.set(screenCaption.current, { opacity: 0 });
 
       tl.to(screenLabel.current, { opacity: 1, y: 0, duration: 0.05 }, 0.56);
 
-      // screen1 enters center
-      tl.to(screen1.current, { opacity: 1, x: 0, scale: 1, duration: 0.05 }, 0.58);
+      // screen1 fades in center
+      tl.to(screen1.current, { opacity: 1, scale: 1, duration: 0.05 }, 0.58);
 
-      // screen1 -> left, screen2 enters
+      // screen1 -> left, screen2 fades in
       tl.to(screen1.current, { x: -330, scale: 0.68, duration: 0.05 }, 0.66);
-      tl.to(screen2.current, { opacity: 1, x: 0, scale: 1, duration: 0.05 }, 0.66);
+      tl.to(screen2.current, { opacity: 1, scale: 1, duration: 0.05 }, 0.66);
 
-      // screen2 -> middle-left, screen1 -> far-left, screen3 enters
+      // screen2 -> middle-left, screen1 -> far-left, screen3 fades in
       tl.to(screen2.current, { x: -330, scale: 0.68, duration: 0.05 }, 0.74);
       tl.to(screen1.current, { x: -610, scale: 0.56, duration: 0.05 }, 0.74);
-      tl.to(screen3.current, { opacity: 1, x: 0, scale: 1, duration: 0.05 }, 0.74);
+      tl.to(screen3.current, { opacity: 1, scale: 1, duration: 0.05 }, 0.74);
 
       // hold all three on screen
       tl.to(screenCaption.current, { opacity: 1, duration: 0.04 }, 0.79);
