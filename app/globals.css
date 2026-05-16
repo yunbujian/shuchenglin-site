@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* Latin fonts - small payload, load full set */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/fraunces/900.css";
+
+/* Chinese fonts - chinese-simplified subset only (much smaller payload) */
+@import "@fontsource/noto-sans-sc/chinese-simplified-400.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-500.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-700.css";
+@import "@fontsource/noto-serif-sc/chinese-simplified-400.css";
+@import "@fontsource/noto-serif-sc/chinese-simplified-700.css";
+@import "@fontsource/noto-serif-sc/chinese-simplified-900.css";
+
+:root {
+  --c-paper: #f5f1ea;
+  --c-paper-deep: #efe9dd;
+  --c-paper-warm: #f5ebd6;
+  --c-paper-white: #fafaf7;
+  --c-ink: #1a1a1a;
+  --c-red: #d9341c;
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-deep: var(--c-paper-deep);
+  --color-paper-warm: var(--c-paper-warm);
+  --color-paper-white: var(--c-paper-white);
+  --color-ink: var(--c-ink);
+  --color-red: var(--c-red);
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-feature-settings: "kern", "liga", "calt";
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(217, 52, 28, 0.22);
+  color: var(--c-ink);
+}
+
+.story-root :where(h1, h2, h3, p, div, span, li, blockquote) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.story-root :where(button, img, video, canvas, svg) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.site-cursor-ring,
+.site-cursor-dot,
+.site-cursor-ripple {
+  display: none;
+}
+
+@media (pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+
+  .site-cursor-ring,
+  .site-cursor-dot {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 180ms ease,
+      width 180ms ease,
+      height 180ms ease,
+      margin 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .site-cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border: 1px solid rgba(26, 26, 26, 0.62);
+    border-radius: 999px;
+    box-shadow:
+      0 0 0 1px rgba(245, 241, 234, 0.76),
+      0 0 16px rgba(217, 52, 28, 0.16);
+  }
+
+  .site-cursor-dot {
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    margin-top: -3.5px;
+    border-radius: 999px;
+    background: var(--c-red);
+    box-shadow:
+      0 0 0 1px rgba(245, 241, 234, 0.86),
+      0 0 18px rgba(217, 52, 28, 0.5);
+  }
+
+  html.cursor-ready .site-cursor-ring,
+  html.cursor-ready .site-cursor-dot {
+    opacity: 1;
+  }
+
+  html.cursor-pressed .site-cursor-ring {
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    margin-top: -11px;
+    border-color: rgba(217, 52, 28, 0.95);
+  }
+
+  html.cursor-pressed .site-cursor-dot {
+    background: var(--c-ink);
+  }
+
+  html.cursor-on-dark .site-cursor-ring {
+    border-color: rgba(217, 52, 28, 0.92);
+    box-shadow:
+      0 0 0 1px rgba(5, 5, 5, 0.65),
+      0 0 18px rgba(217, 52, 28, 0.26);
+  }
+
+  html.cursor-on-dark .site-cursor-dot {
+    background: var(--c-paper);
+    box-shadow:
+      0 0 0 1px rgba(217, 52, 28, 0.92),
+      0 0 16px rgba(245, 241, 234, 0.42);
+  }
+
+  html.cursor-on-dark.cursor-pressed .site-cursor-dot {
+    background: var(--c-red);
+  }
+
+  .site-cursor-ripple {
+    display: block;
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(217, 52, 28, 0.85);
+    background: transparent;
+    pointer-events: none;
+    z-index: 2147483646;
+    animation: site-cursor-ripple 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .site-cursor-ripple.is-dark {
+    border-color: rgba(245, 241, 234, 0.85);
+    box-shadow: 0 0 24px rgba(245, 241, 234, 0.25);
+  }
+}
+
+@keyframes site-cursor-ripple {
+  0% {
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    opacity: 1;
+    border-width: 1.6px;
+  }
+  100% {
+    width: 96px;
+    height: 96px;
+    margin-left: -48px;
+    margin-top: -48px;
+    opacity: 0;
+    border-width: 0.4px;
+  }
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+/* Larger serif text gets the heaviest weight for visual impact */
+.serif:where([style*="min(96px"], [style*="min(144px"], [style*="min(140px"]) {
+  font-weight: 900;
+}
+
+.mono-tag {
+  font-family: "Inter", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reduce-motion-fallback * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,9 @@
+.claude
+.edge-profile
+.edge-click-profile
+.next
+dist
+node_modules
+out
+*.tsbuildinfo
+npm-debug.log*
